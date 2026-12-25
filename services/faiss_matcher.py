@@ -24,13 +24,13 @@ def search_matching_jobs(
     index       : faiss.Index
         Pre-built FAISS index loaded at startup.
     jobs_df     : pd.DataFrame
-        Jobs dataset loaded at startup (columns: job_title, company, location).
+        Jobs dataset loaded at startup (columns: job_title, company, location, description).
     top_k       : int
         Number of top matches to return.
 
     Returns
     -------
-    list of dicts with keys: title, company, location, score
+    list of dicts with keys: title, company, location, score, description
     """
     embedding = (
         model.encode([resume_text], convert_to_numpy=True)
@@ -47,6 +47,7 @@ def search_matching_jobs(
             "company":  row["company"],
             "location": row["location"],
             "score":    round(float(score), 4),
+            "description": row["description"] if "description" in row else "",
         })
 
     return results

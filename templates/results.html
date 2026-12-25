@@ -91,6 +91,21 @@
             font-size: 14px;
         }
 
+        .ai-label {
+            color: #fbbf24;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .ai-explanation {
+            color: #e5e7eb;
+            margin-top: 6px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
         .match-score-banner {
             text-align: center;
             font-size: 52px;
@@ -226,6 +241,8 @@
             <div class="job-title">{{ job.title }}</div>
             <div class="company">{{ job.company }} — {{ job.location }}</div>
             <div class="score">Match Score: {{ job.score }}</div>
+            <div class="ai-label">AI-generated</div>
+            <div class="ai-explanation">{{ job.explanation }}</div>
         </div>
         {% endfor %}
 

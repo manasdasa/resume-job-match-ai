@@ -28,6 +28,7 @@ from contextlib import asynccontextmanager
 import faiss
 import numpy as np
 import pandas as pd
+from dotenv import load_dotenv
 from sentence_transformers import SentenceTransformer
 
 from fastapi import FastAPI, File, Form, Request, UploadFile
@@ -35,6 +36,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from services.faiss_matcher import search_matching_jobs
+from services.match_explainer import explain_job_matches
 from services.resume_advice import generate_resume_advice
 from services.resume_parser import extract_resume_text
 from services.similarity import calculate_match_score
@@ -76,6 +78,9 @@ async def lifespan(app: FastAPI):
     """
     global model, faiss_index, jobs_df
 
+    # Load .env before any Gemini client is created. Do not print the key.
+    load_dotenv()
+
     print(f"[startup] Loading model '{MODEL_NAME}' ...")
     model = SentenceTransformer(MODEL_NAME)
 
@@ -113,6 +118,7 @@ async def home(request: Request):
 
 
 @app.post("/analyze")
+
 async def analyze_resume(
     request: Request,
     resume: UploadFile = File(...),
@@ -131,6 +137,9 @@ async def analyze_resume(
     recommended_jobs = search_matching_jobs(
         resume_text, model, faiss_index, jobs_df, top_k=5
     )
+
+    # ── 3b. Optional Gemini explanations for the same top 5 jobs ──────────────
+    recommended_jobs = explain_job_matches(resume_text, recommended_jobs)
 
     # ── 4. Resume ↔ job-description cosine similarity score ───────────────────
     score = calculate_match_score(resume_text, job_description, model)

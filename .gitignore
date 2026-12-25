@@ -2,9 +2,11 @@ __pycache__/
 *.pyc
 .env
 .venv/
+.venv311/
 .DS_Store
 .vscode/
 .venv
+.venv311
 # large raw datasets — too big for git
 data/all_jobs_dataset.csv
 data/postings.csv
