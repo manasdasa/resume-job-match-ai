@@ -1,29 +1,37 @@
+import unittest
+
 from services.skill_extractor import extract_skills
 from services.skill_gap import find_missing_skills
 
-skills_list = [
+
+SKILLS_LIST = [
     "python",
     "java",
     "sql",
     "aws",
     "docker",
     "machine learning",
-    "excel"
+    "excel",
 ]
 
-resume_text = """
-Python developer with experience in SQL and Excel.
-"""
 
-job_text = """
-We are looking for a developer with Python, SQL, AWS and Docker experience.
-"""
+class SkillGapTests(unittest.TestCase):
+    def test_missing_skills_are_in_the_job_but_not_the_resume(self):
+        resume_text = "Alex Example used Python, SQL, and Excel."
+        job_text = "Need Python, SQL, AWS, and Docker."
 
-resume_skills = extract_skills(resume_text, skills_list)
-job_skills = extract_skills(job_text, skills_list)
+        resume_skills = extract_skills(resume_text, SKILLS_LIST)
+        job_skills = extract_skills(job_text, SKILLS_LIST)
+        missing = find_missing_skills(resume_skills, job_skills)
 
-missing = find_missing_skills(resume_skills, job_skills)
+        self.assertEqual(resume_skills, ["python", "sql", "excel"])
+        self.assertEqual(job_skills, ["python", "sql", "aws", "docker"])
+        self.assertEqual(missing, ["aws", "docker"])
 
-print("\nRESUME SKILLS:", resume_skills)
-print("\nJOB SKILLS:", job_skills)
-print("\nMISSING SKILLS:", missing)
+    def test_no_missing_skills_when_resume_covers_the_job_list(self):
+        missing = find_missing_skills(["python", "sql"], ["python", "sql"])
+        self.assertEqual(missing, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

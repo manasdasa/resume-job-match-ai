@@ -1,0 +1,47 @@
+name: Test and build
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install app requirements
+        run: pip install -r requirements.txt
+
+      - name: Run tests with fake Gemini responses
+        run: python -m unittest discover -s tests -v
+        env:
+          GEMINI_API_KEY: ""
+
+      - name: Build the Docker image for linux/amd64
+        run: docker build --platform linux/amd64 -t resume-job-match-ai:ci .
+
+      - name: Confirm the image uses CPU-only PyTorch
+        run: |
+          docker run --rm --platform linux/amd64 resume-job-match-ai:ci python -c '
+          import torch
+          print("torch_version", torch.__version__)
+          print("cuda_available", torch.cuda.is_available())
+          print("torch_cuda_version", torch.version.cuda)
+          assert torch.cuda.is_available() is False
+          assert torch.version.cuda is None
+          '
+          if docker run --rm --platform linux/amd64 resume-job-match-ai:ci sh -c 'pip freeze | grep -Ei "nvidia|cuda|cudnn|nccl"'; then
+            echo "Found a CUDA or NVIDIA package"
+            exit 1
+          fi
+          echo "No CUDA or NVIDIA packages found"
