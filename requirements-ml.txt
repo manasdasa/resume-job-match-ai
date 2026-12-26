@@ -1,0 +1,3 @@
+# Training and MLflow only. The live app still uses requirements.txt.
+-r requirements.txt
+mlflow==2.22.5

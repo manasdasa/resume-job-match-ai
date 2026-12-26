@@ -45,3 +45,20 @@ jobs:
             exit 1
           fi
           echo "No CUDA or NVIDIA packages found"
+
+  ml-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install ML requirements
+        run: pip install -r requirements-ml.txt
+
+      - name: Run ML tests
+        run: python -m unittest discover -s ml/tests -v

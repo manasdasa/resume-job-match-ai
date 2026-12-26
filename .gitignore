@@ -3,6 +3,8 @@ __pycache__/
 .env
 .venv/
 .venv311/
+.venv-ml/
+.venv-ml
 .DS_Store
 .vscode/
 .venv
@@ -21,3 +23,8 @@ sample_resume_v1.pdf
 inspect_dataset.py
 
 postings.csv
+
+# Local ML training outputs — do not commit
+mlruns/
+ml/artifacts/
+data/label_review_100.csv
