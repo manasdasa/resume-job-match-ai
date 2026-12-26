@@ -1,0 +1,41 @@
+.git
+.gitignore
+.env
+.venv
+.venv/
+.venv311
+.venv311/
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+
+# Local copies, tests, and sample resumes stay out of the image
+resume-match-ai-v1.0/
+tests/
+sample_resume_v1.pdf
+*.pdf
+
+# Unused datasets and Tableau exports
+data/all_jobs_dataset.csv
+data/postings.csv
+data/monster_com-job_sample.csv
+data/job_postings.csv
+data/job_postings_1.csv
+data/marketing_sample_for_trulia_com-real_estate__20190901_20191031__30k_data.csv
+data/DS_jobs_clean.csv
+data/Glassdoor_Salary_Cleaned_Version.csv
+data/data_science_salaries.csv
+data/glassdoor_jobs.csv
+data/tableau_jobs.csv
+data/tableau_job_skills.csv
+data/tableau_skill_pct.csv
+datasets/
+postings.csv
+
+# Not needed at runtime
+scripts/
+models/jobs_faiss.index
+export_for_tableau.py
+inspect_datasets.py
+build_job_dataset.py
