@@ -1,3 +1,9 @@
-# Training and MLflow only. The live app still uses requirements.txt.
--r requirements.txt
+# Standalone ML packages. The live app still uses requirements.txt.
+--extra-index-url https://download.pytorch.org/whl/cpu
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.4.2
+torch==2.2.2
+joblib==1.5.3
+sentence-transformers==5.1.2
 mlflow==2.22.5
